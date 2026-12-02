@@ -6,8 +6,8 @@ using Test, Random, LinearAlgebra, ReactiveHMC
     pot(x) = sum(abs2, x) / 2
     grad(x) = (pot(x), copy(x))
     metric(x) = (pot(x), copy(x), Diagonal(1 .+ abs2.(x)))
-    # These orchestration checks never request a metric derivative.
-    metric_grad(x) = error("unexpected metric derivative evaluation")
+    # Analytic first derivative of the supplied one-dimensional metric.
+    metric_grad(x) = (metric(x)..., reshape(2 .* x, 1, 1, 1))
 
     # Cover both an ordinary rejection and an early divergence return.
     for min_dham in (-Inf, -1000.0)
