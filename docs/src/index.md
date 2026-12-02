@@ -1,5 +1,11 @@
 # ReactiveHMC.jl
 
+> **Discontinued.** ReactiveHMC is retained as a reference implementation.
+> New kernel development continues in [ReactiveKernels.jl](https://github.com/nsiccha/ReactiveKernels.jl),
+> and sampler development continues in ReactiveKernelMethods.jl, built on ReactiveKernels.
+> ReactiveKernelMethods is currently private and requires access to use.
+> The APIs and examples below describe the historical implementation.
+
 Hamiltonian Monte Carlo built on [ReactiveObjects.jl](https://github.com/nsiccha/ReactiveObjects.jl) — phase points, integrators, and samplers that avoid redundant computation through reactive dependency tracking.
 
 ## Quick start
