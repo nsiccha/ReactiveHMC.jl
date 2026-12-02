@@ -256,7 +256,10 @@ CSS = """
                 stats_f = trajectory_stats(n_dim)
                 state = hmc_state(pp; rng, step_f, stats_f, n_steps)
 
-                do_step! = () -> ReactiveHMC.step!(state)
+                do_step! = () -> begin
+                    reset!(stats_f, state.init)
+                    ReactiveHMC.step!(state)
+                end
 
                 # Warmup
                 do_step!()
