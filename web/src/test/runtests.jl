@@ -1,6 +1,10 @@
 using TestModules
 using Random, ReactiveHMC, ReactiveObjects, LinearAlgebra, Statistics, ElasticArrays
 
+@testset "HMC momentum refresh regression" begin
+    include(joinpath(@__DIR__, "hmc_refresh.jl"))
+end
+
 # --- Shared setup ---
 
 DIM() = 2
