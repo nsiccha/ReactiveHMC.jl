@@ -1,6 +1,8 @@
 using TestModules
 using Random, ReactiveHMC, ReactiveObjects, LinearAlgebra, Statistics, ElasticArrays
 
+include("hmc_refresh.jl")
+
 # --- Shared setup ---
 
 DIM() = 2

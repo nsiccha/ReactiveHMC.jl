@@ -22,7 +22,7 @@ After `ReactiveHMC.step!(state)`, the accepted sample is in `state.init.pos`.
     dham = 0.
     diverged = !(dham >= min_dham)
     ReactiveHMC.step!(;force=true) = begin 
-        init.mom = sqrt(fwd.metric) * randn!(rng, init.mom)
+        init.mom = sqrt(init.metric) * randn!(rng, init.mom)
         fwd.pos = init.pos
         fwd.mom = init.mom
         for _ in 1:n_steps
